@@ -1,0 +1,127 @@
+{
+  "documents": [
+    {
+      "doc_id": "kb-otel-001",
+      "title": "PebbleStack Field Note: Structured Tracing for Distributed Agents",
+      "category": "engineering",
+      "tags": ["opentelemetry", "tracing", "observability", "agents"],
+      "updated_at": "2026-09-15",
+      "summary": "Correlate multi-agent spans using a single root trace_id per user request and propagate span_id into structured JSON logs.",
+      "content": "PebbleStack Labs instruments every agent request with a root OpenTelemetry span named after the workflow, creating child spans for each agent delegation, model invocation, and tool call. Attach only low-cardinality metadata and PII-scrubbed payloads as span attributes. Export locally to JSONL or SQLite for offline debugging and switch to Cloud Trace in production."
+    },
+    {
+      "doc_id": "kb-compaction-002",
+      "title": "PebbleStack Architecture Brief: Managing Long Agent Conversations",
+      "category": "architecture",
+      "tags": ["context", "compaction", "memory", "latency", "cost"],
+      "updated_at": "2026-10-02",
+      "summary": "Combine sliding-window event compaction, token thresholds, and background memory consolidation to keep prompts compact.",
+      "content": "Unbounded session histories inflate prompt token counts and degrade retrieval precision. At PebbleStack Labs, editorial workflows pair sliding-window compaction (compacting every few turns with one overlapping turn) with asynchronous memory consolidation. Long-term author preferences such as target audience and preferred tone are written to persistent storage on a background queue so interactive responses stay fast."
+    },
+    {
+      "doc_id": "kb-hitl-003",
+      "title": "PebbleStack Release Playbook: Human-in-the-Loop Publishing Gates",
+      "category": "governance",
+      "tags": ["hitl", "governance", "publishing", "security", "approval"],
+      "updated_at": "2026-10-20",
+      "summary": "Gate every external publish action behind an explicit confirmation pause, reviewer identity capture, and pre-publish quality checks.",
+      "content": "No technical blog post may go live solely from autonomous model execution. Before invoking the CMS publish operation, the workflow must verify that the draft has an approved editorial review verdict and zero unredacted PII. The tool then pauses execution with a structured confirmation payload showing slug, title, target channel, word count, and review score until a human reviewer explicitly approves or rejects it."
+    },
+    {
+      "doc_id": "kb-routing-004",
+      "title": "PebbleStack Cost Note: Tiered Model Routing for Editorial Pipelines",
+      "category": "architecture",
+      "tags": ["routing", "models", "cost", "latency", "flash", "pro"],
+      "updated_at": "2026-11-04",
+      "summary": "Use a fast model for triage, search, and publishing coordination; reserve a higher-reasoning model for long-form drafting and editorial review.",
+      "content": "Not every agent turn requires maximum reasoning capacity. In PebbleStack Labs pipelines, coordinator routing, knowledge-base lookups, and publication dispatch run on a fast model tier. Long-form technical synthesis, multi-constraint architecture trade-offs, and strict editorial reviews route to a higher-reasoning tier. A dynamic routing plugin can also escalate lightweight agents when a request exhibits high complexity."
+    },
+    {
+      "doc_id": "kb-pii-005",
+      "title": "PebbleStack Security Guide: PII Scrubbing Across Telemetry and Memory",
+      "category": "security",
+      "tags": ["pii", "dlp", "privacy", "logging", "security"],
+      "updated_at": "2026-11-12",
+      "summary": "Scrub emails, phone numbers, government IDs, payment cards, IP addresses, and bearer tokens before emitting logs, traces, or memory records.",
+      "content": "Enterprise editorial assistants frequently inspect rough draft notes that accidentally include reviewer contact details or sample credentials. PebbleStack Labs applies PII de-identification via Google Cloud Sensitive Data Protection (DLP) in production and a deterministic regex scrubber in offline development. Redaction runs at the logging filter, trace attribute sanitizer, compaction summarizer, and memory service boundary."
+    },
+    {
+      "doc_id": "kb-schemas-006",
+      "title": "PebbleStack Pattern: Strict Tool Contracts and Guided Recovery",
+      "category": "engineering",
+      "tags": ["tools", "schemas", "pydantic", "errors", "reliability"],
+      "updated_at": "2026-11-18",
+      "summary": "Validate every tool input and output with strict Pydantic schemas and return actionable recovery instructions instead of raising unhandled exceptions.",
+      "content": "When an agent passes an invalid slug, unknown channel, or out-of-range limit, raising a raw exception wastes a turn or aborts execution. Every tool should validate inputs with strict schemas, forbid unknown keys, catch expected failures, and return a structured error envelope containing an error code, offending fields, and concrete next steps the model can take to recover."
+    }
+  ],
+  "style_guides": {
+    "technical_blog": {
+      "audience": "practicing software and platform engineers",
+      "tone": "clear, pragmatic, evidence-based, and free of marketing hype",
+      "required_sections": [
+        "Problem statement",
+        "Architecture or approach",
+        "Practical example or checklist",
+        "Trade-offs or next steps"
+      ],
+      "word_count_range": [120, 1800],
+      "max_title_length": 110,
+      "banned_phrases": [
+        "100% guaranteed",
+        "revolutionary game-changer",
+        "zero-effort magic",
+        "confidential internal only"
+      ],
+      "rules": [
+        "Lead with a concrete engineering problem in the first two sentences.",
+        "Use active voice and short, scannable paragraphs.",
+        "Include at least two Markdown section headings (##).",
+        "Never cite fabricated benchmark percentages or unverified customer names.",
+        "Replace any personal contact info or real credentials with synthetic placeholders such as example.com."
+      ]
+    },
+    "release_note": {
+      "audience": "internal platform users and enterprise developers",
+      "tone": "concise, factual, and action-oriented",
+      "required_sections": [
+        "Summary of changes",
+        "Migration notes",
+        "Verification steps"
+      ],
+      "word_count_range": [80, 900],
+      "max_title_length": 100,
+      "banned_phrases": [
+        "100% guaranteed",
+        "revolutionary game-changer",
+        "confidential internal only"
+      ],
+      "rules": [
+        "Group changes clearly into Added, Changed, and Fixed.",
+        "Call out breaking changes and rollback steps explicitly.",
+        "Avoid speculative roadmap commitments."
+      ]
+    },
+    "executive_brief": {
+      "audience": "engineering leaders and technical decision-makers",
+      "tone": "direct, outcome-focused, and balanced on risk",
+      "required_sections": [
+        "Business context",
+        "Recommended approach",
+        "Risks and governance"
+      ],
+      "word_count_range": [100, 1000],
+      "max_title_length": 100,
+      "banned_phrases": [
+        "100% guaranteed",
+        "zero-effort magic",
+        "confidential internal only"
+      ],
+      "rules": [
+        "Summarize the decision and operational impact within the opening paragraph.",
+        "Highlight governance controls such as human approval gates and cost guardrails.",
+        "Keep jargon defined on first use."
+      ]
+    }
+  }
+}

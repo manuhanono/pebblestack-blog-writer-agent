@@ -1,0 +1,53 @@
+# Environment & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*service_account*.json
+
+# Python build & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local runtime state, traces, logs, and eval reports
+.local_data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+traces.jsonl
+evals/latest_report.json
+
+# ADK local caches
+.adk/
+
+# Terraform state & local variable overrides
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

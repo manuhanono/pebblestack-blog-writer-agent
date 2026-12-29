@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pebblestack-blog-writer-agent"
+version = "0.1.0"
+description = "Synthetic Enterprise Agents reference project built with Google ADK-Python: Automated Technical Blog Writer with multi-agent workflow, guardrails, HITL publishing, observability, and Terraform."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "aiosqlite>=0.20.0",
+    "click>=8.1.0",
+    "google-adk>=2.6.0,<3.0.0",
+    "google-cloud-logging>=3.11.0",
+    "opentelemetry-api>=1.30.0",
+    "opentelemetry-sdk>=1.30.0",
+    "pydantic>=2.10.0",
+    "pydantic-settings>=2.7.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-aiplatform>=1.148.0,<2.0.0",
+    "google-cloud-discoveryengine>=0.13.0",
+    "google-cloud-dlp>=3.25.0",
+    "google-cloud-secret-manager>=2.22.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.36.0",
+    "opentelemetry-resourcedetector-gcp>=1.9.0a0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.15.0",
+]
+
+[project.scripts]
+blog-writer-agent = "app.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["app*", "evals*"]
+
+[tool.setuptools.package-data]
+"app.data" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore:\\[EXPERIMENTAL\\]:UserWarning",
+    "ignore:BaseAgentConfig is deprecated:DeprecationWarning",
+    "ignore:(LoopAgent|SequentialAgent) is deprecated in favor of Workflow:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "S", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+"evals/**/*.py" = ["S101", "S105", "S106"]

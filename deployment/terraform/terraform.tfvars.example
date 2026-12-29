@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (gitignored) and replace with your own non-sensitive settings.
+# Never put API keys or credentials in this file.
+
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+environment     = "dev"
+service_name    = "pebblestack-blog-writer"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/pebblestack-blog-writer-repo/agent:latest"
+
+# Recommended: authenticate to Gemini via Vertex AI Workload Identity (no static API key).
+use_vertexai            = true
+enable_cloud_dlp        = true
+enable_cloud_trace      = true
+enable_vertex_ai_search = false
+
+# Optional: set to an existing Vertex AI Agent Engine ID for managed sessions & Memory Bank.
+vertex_agent_engine_id = ""

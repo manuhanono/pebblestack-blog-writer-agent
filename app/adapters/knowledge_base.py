@@ -147,19 +147,17 @@ class VertexAiSearchKnowledgeAdapter:
         category: str = "all",
         max_results: int = 3,
     ) -> list[KnowledgeDocumentHit]:
-        from google.cloud import discoveryengine_v1
-
         serving_config_path = (
             f"projects/{self._project_id}/locations/{self._location}"
             f"/collections/default_collection/dataStores/{self._data_store_id}"
             f"/servingConfigs/{self._serving_config}"
         )
         effective_query = query if category == "all" else f"{query} category:{category}"
-        request = discoveryengine_v1.SearchRequest(
-            serving_config=serving_config_path,
-            query=effective_query,
-            page_size=max_results,
-        )
+        request = {
+            "serving_config": serving_config_path,
+            "query": effective_query,
+            "page_size": max_results,
+        }
         hits: list[KnowledgeDocumentHit] = []
         for idx, result in enumerate(self._get_client().search(request=request)):
             doc = result.document

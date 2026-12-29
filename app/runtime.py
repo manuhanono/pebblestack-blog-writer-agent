@@ -364,9 +364,15 @@ def create_runtime(
     cfg.ensure_local_directories()
 
     if fast_llm is None and pro_llm is None:
-        api_key = resolve_gemini_api_key(cfg, required=require_live_credentials)
-        if api_key and not os.environ.get("GOOGLE_API_KEY"):
-            os.environ["GOOGLE_API_KEY"] = api_key
+        if cfg.google_genai_use_vertexai:
+            os.environ.setdefault("GOOGLE_GENAI_USE_VERTEXAI", "true")
+            if cfg.google_cloud_project:
+                os.environ.setdefault("GOOGLE_CLOUD_PROJECT", cfg.google_cloud_project)
+            os.environ.setdefault("GOOGLE_CLOUD_LOCATION", cfg.google_cloud_location)
+        else:
+            api_key = resolve_gemini_api_key(cfg, required=require_live_credentials)
+            if api_key and not os.environ.get("GOOGLE_API_KEY"):
+                os.environ["GOOGLE_API_KEY"] = api_key
 
     active_scrubber = scrubber or build_pii_scrubber(cfg)
     active_kb = knowledge_base or build_knowledge_base_adapter(cfg)

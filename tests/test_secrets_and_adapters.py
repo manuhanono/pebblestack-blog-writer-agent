@@ -82,8 +82,8 @@ def test_vertex_ai_search_adapter_parses_results() -> None:
     hits = adapter.search("tracing", category="engineering", max_results=2)
     assert len(hits) == 1
     assert hits[0].doc_id == "va-doc-1"
-    assert "dataStores/editorial-kb" in captured_requests[0].serving_config
-    assert "category:engineering" in captured_requests[0].query
+    assert "dataStores/editorial-kb" in captured_requests[0]["serving_config"]
+    assert "category:engineering" in captured_requests[0]["query"]
 
 
 def test_env_example_and_repo_contain_no_secrets_or_todos() -> None:
